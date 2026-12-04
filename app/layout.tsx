@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Alvas Smart School Assistant",
+  title: "OneDesk Schools",
   description: "Human-in-the-loop school management, substitutions, and privacy-first student interventions",
 };
 

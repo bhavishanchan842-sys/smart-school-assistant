@@ -190,14 +190,19 @@ export function CommandCenter() {
       {/* Top Bar */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-200">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
               <Shield className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">
-                Alvas Smart School Assistant
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+                  OneDesk <span className="font-semibold text-teal-600">Schools</span>
+                </h1>
+                <span className="rounded-md bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-700 ring-1 ring-teal-200">
+                  Ops
+                </span>
+              </div>
               <p className="text-xs text-slate-500">
                 Fragmented Registers → Clear Actions · 100% Staff Approval &amp; Privacy
               </p>
