@@ -30,21 +30,70 @@
           </button>
         </div>
 
-        <h2 data-i18n="login_heading">Sign in to EduAssist AI</h2>
-        <p class="muted" data-i18n="login_sub">Enter your credentials to sign in.</p>
+        <div class="auth-mode-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-signin-btn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tab-register-btn">Create Profile</button>
+        </div>
 
-        <form id="login-form" class="stack-form">
-          <div class="form-group">
-            <label for="login-username">Username</label>
-            <input id="login-username" type="text" placeholder="Enter username" required />
-          </div>
-          <div class="form-group">
-            <label for="login-password">Password</label>
-            <input id="login-password" type="password" placeholder="Enter password" required />
-          </div>
-          <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Sign In</button>
-          <p id="login-error" class="form-error hidden"></p>
-        </form>
+        <div id="signin-pane">
+          <h2 data-i18n="login_heading">Sign in to EduAssist AI</h2>
+          <p class="muted" data-i18n="login_sub">Enter your credentials to sign in.</p>
+
+          <form id="login-form" class="stack-form">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input id="login-username" type="text" placeholder="Enter username" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Sign In</button>
+            <p id="login-error" class="form-error hidden"></p>
+          </form>
+        </div>
+
+        <div id="register-pane" class="hidden">
+          <h2>Create New Profile</h2>
+          <p class="muted">Register a teacher, parent, or admin account.</p>
+
+          <form id="register-form" class="stack-form">
+            <div class="form-group">
+              <label for="reg-fullname">Full Name</label>
+              <input id="reg-fullname" type="text" placeholder="e.g. Dr. Kavita Rao" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="reg-role">Role</label>
+                <select id="reg-role" required>
+                  <option value="teacher">Class Teacher</option>
+                  <option value="parent">Parent / Guardian</option>
+                  <option value="admin">Admin / Principal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input id="reg-username" type="text" placeholder="min 3 chars" minlength="3" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="reg-email">Email (optional)</label>
+                <input id="reg-email" type="email" placeholder="name@school.edu" />
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Phone (optional)</label>
+                <input id="reg-phone" type="text" placeholder="+91 98..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" placeholder="Min 6 characters" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="reg-submit-btn">Create Profile &amp; Sign In</button>
+            <p id="reg-error" class="form-error hidden"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>

@@ -1658,6 +1658,50 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
   });
 
+  const tabSignIn = document.getElementById("tab-signin-btn");
+  const tabRegister = document.getElementById("tab-register-btn");
+  const signInPane = document.getElementById("signin-pane");
+  const registerPane = document.getElementById("register-pane");
+
+  if (tabSignIn && tabRegister && signInPane && registerPane) {
+    tabSignIn.addEventListener("click", () => {
+      tabSignIn.classList.add("active");
+      tabRegister.classList.remove("active");
+      signInPane.classList.remove("hidden");
+      registerPane.classList.add("hidden");
+    });
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabSignIn.classList.remove("active");
+      registerPane.classList.remove("hidden");
+      signInPane.classList.add("hidden");
+    });
+  }
+
+  const regForm = document.getElementById("register-form");
+  if (regForm) {
+    regForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("reg-error");
+      errEl.classList.add("hidden");
+      try {
+        const res = await API.post("/api/auth/register", {
+          full_name: document.getElementById("reg-fullname").value.trim(),
+          role: document.getElementById("reg-role").value,
+          username: document.getElementById("reg-username").value.trim(),
+          email: document.getElementById("reg-email").value.trim(),
+          phone: document.getElementById("reg-phone").value.trim(),
+          password: document.getElementById("reg-password").value,
+        });
+        showToast("Profile created! Welcome to EduAssist AI.", "success");
+        enterApp(res.user);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+  }
+
   document.querySelectorAll(".demo-role-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.getElementById("login-username").value = btn.dataset.user;

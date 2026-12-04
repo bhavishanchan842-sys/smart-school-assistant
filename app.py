@@ -7,7 +7,7 @@ from functools import wraps
 
 from flask import Flask, jsonify, render_template, request, session, Response
 from flask_cors import CORS
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend.db import get_connection, log_audit, row_to_dict, rows_to_dicts
 from backend.seed import seed_database
@@ -91,6 +91,79 @@ def api_login():
         session["user_id"] = user["id"]
         safe_user = {k: v for k, v in user.items() if k != "password_hash"}
         return jsonify({"user": safe_user})
+    finally:
+        conn.close()
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def api_register():
+    data = request.get_json(silent=True) or {}
+    full_name = (data.get("full_name") or "").strip()
+    username = (data.get("username") or "").strip().lower()
+    password = data.get("password") or ""
+    role = (data.get("role") or "teacher").strip().lower()
+    email = (data.get("email") or "").strip() or None
+    phone = (data.get("phone") or "").strip() or None
+
+    if not full_name or len(username) < 3 or " " in username:
+        return jsonify({"error": "Provide a full name and a username (min 3 characters, no spaces)."}), 400
+    if len(password) < 6:
+        return jsonify({"error": "Password must be at least 6 characters."}), 400
+    if role not in ("admin", "teacher", "parent"):
+        return jsonify({"error": "Role must be admin, teacher, or parent."}), 400
+
+    conn = get_connection()
+    try:
+        existing = conn.execute("SELECT id FROM users WHERE username = ?", (username,)).fetchone()
+        if existing:
+            return jsonify({"error": "Username is already taken. Please choose another."}), 409
+
+        linked_teacher_id = None
+        linked_student_id = None
+
+        if role == "teacher":
+            emp_code = f"TCH-{abs(hash(username)) % 9000 + 1000}"
+            cur_t = conn.execute(
+                """
+                INSERT INTO teachers (employee_code, name, email, phone, primary_subject, class_assigned)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (emp_code, full_name, email, phone, "General Studies", "Grade 8A"),
+            )
+            linked_teacher_id = cur_t.lastrowid
+        elif role == "parent":
+            first_student = conn.execute("SELECT id FROM students ORDER BY id ASC LIMIT 1").fetchone()
+            if first_student:
+                linked_student_id = first_student["id"]
+
+        cur_u = conn.execute(
+            """
+            INSERT INTO users (username, password_hash, role, full_name, email, phone, linked_teacher_id, linked_student_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                username,
+                generate_password_hash(password),
+                role,
+                full_name,
+                email,
+                phone,
+                linked_teacher_id,
+                linked_student_id,
+            ),
+        )
+        new_uid = cur_u.lastrowid
+        log_audit(conn, full_name, role, "CREATE_PROFILE", "user", new_uid, f"New {role} profile created ({username})")
+        conn.commit()
+
+        user = row_to_dict(
+            conn.execute(
+                "SELECT id, username, role, full_name, email, phone, linked_teacher_id, linked_student_id FROM users WHERE id = ?",
+                (new_uid,),
+            ).fetchone()
+        )
+        session["user_id"] = new_uid
+        return jsonify({"user": user}), 201
     finally:
         conn.close()
 
