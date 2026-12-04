@@ -4,7 +4,7 @@ const I18N = {
     hero_title: "One Smart System for Every School Workflow & Early Student Support.",
     hero_desc:
       "Unifying Attendance, Timetable, Teacher Substitution, Parent Communication, AI Student Intervention, and Resource Management — always preserving teacher and admin approval.",
-    login_heading: "Sign in to EduAssist AI",
+    login_heading: "Sign in to OneDesk Schools",
     login_sub: "Select a role demo account or enter credentials below.",
     nav_dashboard: "Dashboard",
     nav_students: "Students",
@@ -25,7 +25,7 @@ const I18N = {
     hero_title: "ಶಾಲೆಯ ಎಲ್ಲಾ ಕೆಲಸಗಳಿಗೆ ಒಂದೇ ಸ್ಮಾರ್ಟ್ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಮುಂಚಿತ ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ.",
     hero_desc:
       "ಹಾಜರಾತಿ, ಟೈಮ್‌ಟೇಬಲ್, ಪರ್ಯಾಯ ಶಿಕ್ಷಕರು, ಪೋಷಕರ ಸಂವಹನ, AI ವಿದ್ಯಾರ್ಥಿ ಬೆಂಬಲ ಮತ್ತು ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆ — ಶಿಕ್ಷಕರು ಮತ್ತು ಆಡಳಿತ ಮಂಡಳಿಯ ಅನುಮೋದನೆಯೊಂದಿಗೆ.",
-    login_heading: "EduAssist AI ಗೆ ಲಾಗಿನ್ ಆಗಿ",
+    login_heading: "OneDesk Schools ಗೆ ಲಾಗಿನ್ ಆಗಿ",
     login_sub: "ಡೆಮೊ ಖಾತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
     nav_dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     nav_students: "ವಿದ್ಯಾರ್ಥಿಗಳು",

@@ -146,10 +146,10 @@ async function navigateTo(view) {
     messages: ["Parent Communication Assistant", "Bilingual (EN / ಕನ್ನಡ) parent updates with staff approval"],
     resources: ["Smart Resource Management", "Classrooms, labs, projectors & conflict-free bookings"],
     reports: ["School Reports & Audit Log", "Attendance, academic analytics & CSV exports"],
-    assistant: ["EduAssist AI Chat", "Ask natural language questions backed by live school data"],
+    assistant: ["OneDesk Schools Chat", "Ask natural language questions backed by live school data"],
     guide: ["Hackathon Problem Statement & Demo Guide", "Complete Kannada/English overview & live demo checklist"],
   };
-  const [title, sub] = titles[view] || ["EduAssist AI", ""];
+  const [title, sub] = titles[view] || ["OneDesk Schools", ""];
   document.getElementById("page-title").textContent = title;
   document.getElementById("page-subtitle").textContent = sub;
 
@@ -1499,7 +1499,7 @@ function renderAssistant(container) {
       text:
         State.user.role === "parent"
           ? "Hello! Ask me about your child's recent attendance, marks, or approved school messages."
-          : "Hello! I am EduAssist AI — connected live to your school database. Ask me about student alerts, today's absences, substitute teachers, or parent message drafts.",
+          : "Hello! I am OneDesk Schools Assistant — connected live to your school database. Ask me about student alerts, today's absences, substitute teachers, or parent message drafts.",
       kn:
         State.user.role === "parent"
           ? "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಮಗುವಿನ ಹಾಜರಾತಿ, ಅಂಕಗಳು ಮತ್ತು ಶಾಲಾ ಸಂದೇಶಗಳ ಬಗ್ಗೆ ಕೇಳಿ."
@@ -1522,7 +1522,7 @@ function renderAssistant(container) {
     <div class="chat-panel">
       <div class="chat-header">
         <div>
-          <strong>EduAssist AI</strong>
+          <strong>OneDesk Schools</strong>
           <div style="font-size:0.78rem; color:#94a3b8;"><span class="chat-status-dot"></span>School Assistant Online • Database-Backed</div>
         </div>
         <span class="badge badge-info">Bilingual EN / ಕನ್ನಡ</span>
@@ -1693,7 +1693,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           phone: document.getElementById("reg-phone").value.trim(),
           password: document.getElementById("reg-password").value,
         });
-        showToast("Profile created! Welcome to EduAssist AI.", "success");
+        showToast("Profile created! Welcome to OneDesk Schools.", "success");
         enterApp(res.user);
       } catch (err) {
         errEl.textContent = err.message;
