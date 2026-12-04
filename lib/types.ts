@@ -18,6 +18,7 @@ export interface Student {
   guardianContactMasked: string;
   attendanceRate: number;
   recentAbsences: number;
+  todayStatus?: 'present' | 'absent' | 'late' | 'unmarked';
   academicTrend: 'stable' | 'declining' | 'improving';
   counselorNotesPrivate: string;
 }
@@ -93,6 +94,16 @@ export interface AuditEntry {
   privacyRedacted: boolean;
 }
 
+export interface SentNotice {
+  id: string;
+  recipientLabel: string;
+  contactMasked: string;
+  message: string;
+  approvedBy: string;
+  sentAt: string;
+  privacyVerified: boolean;
+}
+
 export interface SchoolState {
   staff: StaffMember[];
   students: Student[];
@@ -100,5 +111,6 @@ export interface SchoolState {
   timetable: TimetableSlot[];
   interventions: InterventionCase[];
   approvals: ApprovalAction[];
+  sentNotices: SentNotice[];
   auditLog: AuditEntry[];
 }
