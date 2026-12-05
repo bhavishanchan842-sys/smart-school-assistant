@@ -107,6 +107,8 @@ def api_register():
 
     if not full_name or len(username) < 3 or " " in username:
         return jsonify({"error": "Provide a full name and a username (min 3 characters, no spaces)."}), 400
+    if not phone or sum(c.isdigit() for c in phone) < 10:
+        return jsonify({"error": "Please enter a valid phone number (at least 10 digits)."}), 400
     if len(password) < 6:
         return jsonify({"error": "Password must be at least 6 characters."}), 400
     if role not in ("admin", "teacher", "parent"):
